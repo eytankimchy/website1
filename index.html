@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פינת החי של ניר וגלי</title>
+  <style>
+    /* ---------- הגדרות כלליות ---------- */
+    :root {
+      --green: #4caf50;
+      --green-dark: #2e7d32;
+      --yellow: #ffd54f;
+      --orange: #ff8a65;
+      --sky: #e3f6fd;
+      --text: #33302b;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Rubik", "Assistant", Arial, sans-serif;
+      color: var(--text);
+      background: var(--sky);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+
+    /* ---------- תפריט עליון ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      gap: 10px;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    .nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav a { text-decoration: none; font-weight: bold; }
+    .nav a:hover { color: var(--yellow); }
+
+    /* ---------- אזור הפתיחה ---------- */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 60px;
+      background: linear-gradient(180deg, #b3e5fc 0%, #e3f6fd 60%, #c5e1a5 100%);
+    }
+    .hero .emojis { font-size: 3rem; letter-spacing: 8px; }
+    .hero h1 { font-size: 2.6rem; color: var(--green-dark); margin: 10px 0; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 25px; }
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform .2s;
+    }
+    .btn:hover { transform: scale(1.06); }
+
+    /* ---------- חלקים כלליים ---------- */
+    section { padding: 60px 20px; }
+    .container { max-width: 1100px; margin: auto; }
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--green-dark);
+      margin-bottom: 30px;
+    }
+
+    /* ---------- כרטיסי החיות ---------- */
+    .filters { text-align: center; margin-bottom: 25px; }
+    .filters button {
+      background: #fff;
+      border: 2px solid var(--green);
+      color: var(--green-dark);
+      padding: 6px 16px;
+      margin: 4px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .filters button.active { background: var(--green); color: #fff; }
+    .animals {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card .icon { font-size: 4rem; }
+    .card h3 { margin: 8px 0 4px; }
+    .card .tag {
+      display: inline-block;
+      background: var(--yellow);
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: .85rem;
+      margin-bottom: 8px;
+    }
+    .card .fact {
+      display: none;
+      margin-top: 10px;
+      background: #f1f8e9;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: .95rem;
+    }
+    .card.open .fact { display: block; }
+    .card button {
+      margin-top: 10px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    /* ---------- שעות פתיחה ---------- */
+    .hours { background: #fff; }
+    table {
+      width: 100%;
+      max-width: 500px;
+      margin: auto;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+    }
+    td { padding: 10px; border-bottom: 1px solid #e0e0e0; }
+    td:last-child { text-align: left; font-weight: bold; }
+    #openStatus { text-align: center; margin-top: 20px; font-weight: bold; font-size: 1.2rem; }
+
+    /* ---------- כללי ביקור ---------- */
+    .rules ul {
+      list-style: none;
+      max-width: 650px;
+      margin: auto;
+    }
+    .rules li {
+      background: #fff;
+      margin-bottom: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    }
+
+    /* ---------- טופס יצירת קשר ---------- */
+    .contact { background: #fff; }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    input, textarea, select {
+      padding: 10px;
+      border: 2px solid #c8e6c9;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--green); }
+    #formMsg { text-align: center; font-weight: bold; color: var(--green-dark); }
+
+    /* ---------- תחתית ---------- */
+    footer {
+      background: var(--green-dark);
+      color: #fff;
+      text-align: center;
+      padding: 25px 20px;
+      font-size: .95rem;
+    }
+
+    /* ---------- מסכים קטנים (טלפון) ---------- */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+      .nav { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== תפריט ===== -->
+  <header>
+    <nav class="nav">
+      <div class="logo">🐾 פינת החי של ניר וגלי</div>
+      <ul>
+        <li><a href="#home">בית</a></li>
+        <li><a href="#animals">החיות</a></li>
+        <li><a href="#hours">שעות פתיחה</a></li>
+        <li><a href="#rules">כללי ביקור</a></li>
+        <li><a href="#contact">צור קשר</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== פתיחה ===== -->
+  <section class="hero" id="home">
+    <div class="emojis">🐰🐐🐢🦜🐑</div>
+    <h1>ברוכים הבאים לפינת החי!</h1>
+    <p>בואו להכיר את החברים הכי חמודים שלנו: ארנבים, עזים, צבים, תוכים ועוד הרבה הפתעות. מקום של צחוק, למידה ואהבה לבעלי חיים.</p>
+    <a href="#animals" class="btn">בואו להכיר את החיות</a>
+  </section>
+
+  <!-- ===== החיות ===== -->
+  <section id="animals">
+    <div class="container">
+      <h2>החיות שלנו</h2>
+
+      <div class="filters">
+        <button class="active" data-filter="all">הכול</button>
+        <button data-filter="farm">חיות משק</button>
+        <button data-filter="small">חיות קטנות</button>
+        <button data-filter="bird">ציפורים</button>
+        <button data-filter="reptile">זוחלים</button>
+      </div>
+
+      <div class="animals" id="animalList"></div>
+    </div>
+  </section>
+
+  <!-- ===== שעות פתיחה ===== -->
+  <section class="hours" id="hours">
+    <div class="container">
+      <h2>שעות פתיחה</h2>
+      <table>
+        <tr><td>ראשון עד חמישי</td><td>09:00 - 17:00</td></tr>
+        <tr><td>שישי</td><td>09:00 - 13:00</td></tr>
+        <tr><td>שבת</td><td>סגור</td></tr>
+      </table>
+      <p id="openStatus"></p>
+    </div>
+  </section>
+
+  <!-- ===== כללי ביקור ===== -->
+  <section class="rules" id="rules">
+    <div class="container">
+      <h2>כללי ביקור</h2>
+      <ul>
+        <li>🤲 מלטפים בעדינות, רק כשהמדריך מרשה.</li>
+        <li>🥕 מאכילים רק במזון שמקבלים מהצוות.</li>
+        <li>🤫 מדברים בשקט, כדי לא להבהיל את החיות.</li>
+        <li>🧼 שוטפים ידיים לפני הביקור ואחריו.</li>
+        <li>👨‍👩‍👧 ילדים מבקרים רק עם מבוגר.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== צור קשר ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>רוצים לבוא לביקור?</h2>
+      <form id="visitForm">
+        <input type="text" id="name" placeholder="השם שלך" required>
+        <input type="email" id="email" placeholder="כתובת מייל" required>
+        <select id="favorite">
+          <option value="">איזו חיה הכי בא לך לפגוש?</option>
+        </select>
+        <textarea id="message" rows="4" placeholder="הודעה (לא חובה)"></textarea>
+        <button type="submit" class="btn">שליחה</button>
+        <p id="formMsg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== תחתית ===== -->
+  <footer>
+    <p>🐾 פינת החי של ניר וגלי 🐾</p>
+    <p>אתר תרגול של מעריצים. זה לא האתר הרשמי של הסדרה.</p>
+  </footer>
+
+  <script>
+    // ---------- רשימת החיות (כאן מוסיפים או מוחקים חיות) ----------
+    const animals = [
+      { icon: "🐰", name: "שוקי הארנב",  type: "small",   label: "חיות קטנות", fact: "ארנבים מסוגלים לסובב את האוזניים כמעט לכל כיוון." },
+      { icon: "🐐", name: "תמרה העז",    type: "farm",    label: "חיות משק",   fact: "עזים אוהבות לטפס, אפילו על עצים!" },
+      { icon: "🐢", name: "צבי הצב",     type: "reptile", label: "זוחלים",     fact: "צבים יכולים לחיות יותר ממאה שנה." },
+      { icon: "🦜", name: "פיקו התוכי",  type: "bird",    label: "ציפורים",    fact: "יש תוכים שלומדים לחקות מאות מילים." },
+      { icon: "🐑", name: "צמרי הכבשה",  type: "farm",    label: "חיות משק",   fact: "כבשים זוכרות פנים של חברים גם אחרי שנים." },
+      { icon: "🐹", name: "בוני האוגר",  type: "small",   label: "חיות קטנות", fact: "אוגרים אוגרים אוכל בלחיים, משם השם שלהם." },
+      { icon: "🐔", name: "קוקי התרנגולת", type: "farm",  label: "חיות משק",   fact: "תרנגולות מכירות יותר מ־100 פרצופים." },
+      { icon: "🦎", name: "ליזי הלטאה",  type: "reptile", label: "זוחלים",     fact: "לטאות רבות יכולות להצמיח מחדש את הזנב." },
+      { icon: "🦆", name: "דודי הברווז", type: "bird",    label: "ציפורים",    fact: "הנוצות של ברווזים לא נרטבות בזכות שמן מיוחד." }
+    ];
+
+    const list = document.getElementById("animalList");
+    const select = document.getElementById("favorite");
+
+    // ---------- מציירים את כרטיסי החיות ----------
+    function showAnimals(filter) {
+      list.innerHTML = "";
+      animals
+        .filter(a => filter === "all" || a.type === filter)
+        .forEach(a => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="icon">${a.icon}</div>
+            <h3>${a.name}</h3>
+            <span class="tag">${a.label}</span>
+            <div class="fact">💡 ${a.fact}</div>
+            <button>עובדה מעניינת</button>`;
+          card.querySelector("button").onclick = () => card.classList.toggle("open");
+          list.appendChild(card);
+        });
+    }
+    showAnimals("all");
+
+    // ---------- כפתורי הסינון ----------
+    document.querySelectorAll(".filters button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        showAnimals(btn.dataset.filter);
+      };
+    });
+
+    // ---------- ממלאים את רשימת החיות בטופס ----------
+    animals.forEach(a => {
+      const opt = document.createElement("option");
+      opt.value = a.name;
+      opt.textContent = a.icon + " " + a.name;
+      select.appendChild(opt);
+    });
+
+    // ---------- האם פינת החי פתוחה עכשיו? ----------
+    function checkOpen() {
+      const now = new Date();
+      const day = now.getDay();          // 0 = ראשון ... 6 = שבת
+      const hour = now.getHours() + now.getMinutes() / 60;
+      let open = false;
+      if (day >= 0 && day <= 4) open = hour >= 9 && hour < 17;
+      if (day === 5) open = hour >= 9 && hour < 13;
+      document.getElementById("openStatus").textContent =
+        open ? "✅ אנחנו פתוחים עכשיו, בואו!" : "🌙 כרגע סגור, נשמח לראות אתכם בשעות הפתיחה.";
+    }
+    checkOpen();
+
+    // ---------- שליחת הטופס (רק הודעה על המסך, בלי שרת) ----------
+    document.getElementById("visitForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      document.getElementById("formMsg").textContent =
+        "תודה " + name + "! קיבלנו את הפנייה ונחזור אליך בקרוב 🐾";
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>

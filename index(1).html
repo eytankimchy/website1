@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אוטו פרסטיז' – רכבי יוקרה</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --panel: #17171b;
+    --line: #2a2a30;
+    --text: #f2f2f2;
+    --muted: #a0a0a8;
+    --gold: #c9a45c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+
+  /* תפריט עליון */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13,13,15,.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+  .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+  .logo span { color: var(--gold); }
+  nav a { margin-right: 26px; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--gold); }
+
+  /* אזור פתיחה */
+  .hero {
+    padding: 110px 0 90px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, #2a2418 0%, var(--bg) 65%);
+  }
+  .hero h1 { font-size: 3rem; margin-bottom: 14px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; }
+  .btn {
+    display: inline-block; padding: 13px 34px;
+    background: var(--gold); color: #111; font-weight: 700;
+    border: none; border-radius: 4px; cursor: pointer; font-size: 1rem;
+    transition: opacity .2s;
+  }
+  .btn:hover { opacity: .85; }
+  .btn.outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+
+  section { padding: 80px 0; }
+  h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+  .sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
+
+  /* סינון */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; }
+  .filters button {
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); padding: 8px 20px;
+    border-radius: 30px; cursor: pointer; font-size: .95rem;
+  }
+  .filters button.active { background: var(--gold); color: #111; border-color: var(--gold); }
+  .sort { display: flex; justify-content: center; margin-bottom: 30px; }
+  select {
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); padding: 8px 14px; border-radius: 4px; font-size: .95rem;
+  }
+
+  /* כרטיסי רכבים */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden;
+    transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: var(--gold); }
+  .card .pic {
+    height: 190px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #24242a, #111114);
+  }
+  .card .pic svg { width: 85%; }
+  .card .info { padding: 20px; }
+  .card .brand { color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+  .card h3 { font-size: 1.3rem; margin: 2px 0 10px; }
+  .specs { display: flex; gap: 14px; color: var(--muted); font-size: .88rem; margin-bottom: 16px; flex-wrap: wrap; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-size: 1.3rem; font-weight: 700; }
+
+  /* למה אנחנו */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+  .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 28px; text-align: center; }
+  .feature .icon { font-size: 2rem; margin-bottom: 10px; }
+  .feature h4 { margin-bottom: 6px; }
+  .feature p { color: var(--muted); font-size: .95rem; }
+
+  /* טופס יצירת קשר */
+  form { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }
+  input, textarea {
+    width: 100%; padding: 12px; font-size: 1rem;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: 4px; font-family: inherit;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
+  .ok { text-align: center; color: var(--gold); display: none; margin-top: 10px; }
+
+  /* חלון פרטים */
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 20;
+    background: rgba(0,0,0,.75); align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal .box {
+    background: var(--panel); border: 1px solid var(--gold); border-radius: 10px;
+    max-width: 560px; width: 100%; padding: 30px; position: relative;
+  }
+  .modal .close { position: absolute; top: 12px; left: 16px; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
+  .modal ul { list-style: none; margin: 16px 0 22px; }
+  .modal li { padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .modal li span:first-child { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 700px) {
+    nav { display: none; }
+    .hero h1 { font-size: 2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ציור רכב שמשמש את כל הכרטיסים -->
+<svg style="display:none">
+  <symbol id="car" viewBox="0 0 400 150">
+    <path d="M20 105 Q22 82 60 76 L120 70 Q160 38 215 36 Q275 36 310 66 L360 74 Q385 80 384 104 L380 112 L20 112 Z" fill="currentColor"/>
+    <path d="M135 69 Q168 46 212 45 L214 69 Z M224 45 Q268 46 295 68 L226 69 Z" fill="#1d2530" opacity=".85"/>
+    <circle cx="100" cy="112" r="26" fill="#111"/><circle cx="100" cy="112" r="13" fill="#888"/>
+    <circle cx="300" cy="112" r="26" fill="#111"/><circle cx="300" cy="112" r="13" fill="#888"/>
+    <rect x="360" y="86" width="20" height="7" rx="3" fill="#ffe7a8"/>
+    <rect x="22" y="88" width="16" height="6" rx="3" fill="#d33"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">אוטו <span>פרסטיז'</span></a>
+    <nav>
+      <a href="#cars">הרכבים</a>
+      <a href="#why">למה אנחנו</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>רכבי <span>יוקרה</span> במקום אחד</h1>
+    <p>מבחר נבחר של רכבי ספורט ויוקרה, כל רכב נבדק ומגיע עם אחריות מלאה.</p>
+    <a href="#cars" class="btn">לצפייה ברכבים</a>
+  </div>
+</div>
+
+<section id="cars">
+  <div class="wrap">
+    <h2>הרכבים שלנו</h2>
+    <p class="sub">בחרו קטגוריה או מיינו לפי מחיר</p>
+    <div class="filters" id="filters"></div>
+    <div class="sort">
+      <select id="sort">
+        <option value="none">מיון: ברירת מחדל</option>
+        <option value="low">מחיר: מהנמוך לגבוה</option>
+        <option value="high">מחיר: מהגבוה לנמוך</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="why" style="background:#111114">
+  <div class="wrap">
+    <h2>למה לקנות אצלנו</h2>
+    <p class="sub">שירות ברמה של הרכבים שאנחנו מוכרים</p>
+    <div class="features">
+      <div class="feature"><div class="icon">🛡️</div><h4>אחריות מלאה</h4><p>אחריות של שנתיים על כל רכב.</p></div>
+      <div class="feature"><div class="icon">🔍</div><h4>בדיקה מקיפה</h4><p>כל רכב עובר בדיקה של 150 נקודות.</p></div>
+      <div class="feature"><div class="icon">🚚</div><h4>משלוח עד הבית</h4><p>מביאים את הרכב עד הדלת, בכל הארץ.</p></div>
+      <div class="feature"><div class="icon">💳</div><h4>מימון גמיש</h4><p>מסלולי תשלום שמתאימים לכם.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>צור קשר</h2>
+    <p class="sub">השאירו פרטים ונחזור אליכם תוך 24 שעות</p>
+    <form id="form">
+      <input id="name" placeholder="שם מלא" required>
+      <input id="phone" type="tel" placeholder="טלפון" required>
+      <input id="interest" placeholder="באיזה רכב אתם מתעניינים?">
+      <textarea rows="4" placeholder="הודעה"></textarea>
+      <button class="btn" type="submit">שליחה</button>
+    </form>
+    <p class="ok" id="ok">תודה! נציג יחזור אליכם בהקדם.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 אוטו פרסטיז' · אתר לדוגמה · כל המחירים להמחשה בלבד
+</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <span class="close" id="close">×</span>
+    <div class="brand" id="m-brand" style="color:var(--gold)"></div>
+    <h2 id="m-name" style="text-align:right"></h2>
+    <ul id="m-list"></ul>
+    <button class="btn" id="m-btn">אני מעוניין ברכב הזה</button>
+  </div>
+</div>
+
+<script>
+  // רשימת הרכבים. כדי להוסיף רכב, מעתיקים שורה ומשנים את הפרטים
+  const cars = [
+    { brand: "Ferrari",      name: "Roma",           type: "ספורט",    year: 2024, km: 3200,  hp: 620, price: 1890000, color: "#b3121b" },
+    { brand: "Lamborghini",  name: "Huracán EVO",    type: "ספורט",    year: 2023, km: 8100,  hp: 640, price: 2350000, color: "#e8b100" },
+    { brand: "Porsche",      name: "911 Carrera S",  type: "ספורט",    year: 2024, km: 1500,  hp: 450, price: 1290000, color: "#d9d9d9" },
+    { brand: "Rolls-Royce",  name: "Ghost",          type: "סדאן יוקרה", year: 2023, km: 6400,  hp: 563, price: 3100000, color: "#2b2b35" },
+    { brand: "Bentley",      name: "Continental GT", type: "קופה",     year: 2022, km: 14000, hp: 550, price: 1650000, color: "#1f4d3a" },
+    { brand: "Mercedes-Benz",name: "S-Class S580",   type: "סדאן יוקרה", year: 2024, km: 2900,  hp: 503, price: 1150000, color: "#1b1b1b" },
+    { brand: "Aston Martin", name: "DB12",           type: "קופה",     year: 2024, km: 900,   hp: 680, price: 2050000, color: "#3c6e8f" },
+    { brand: "McLaren",      name: "Artura",         type: "ספורט",    year: 2023, km: 5200,  hp: 680, price: 1790000, color: "#ff7a00" },
+    { brand: "Range Rover",  name: "SV",             type: "שטח יוקרה", year: 2024, km: 4100,  hp: 606, price: 1480000, color: "#6b6b6b" }
+  ];
+
+  const grid = document.getElementById("grid");
+  const filtersBox = document.getElementById("filters");
+  const sortSel = document.getElementById("sort");
+  let currentType = "הכל";
+
+  const money = n => "₪" + n.toLocaleString("he-IL");
+
+  // בניית כפתורי הסינון לפי סוגי הרכבים שקיימים ברשימה
+  ["הכל", ...new Set(cars.map(c => c.type))].forEach(t => {
+    const b = document.createElement("button");
+    b.textContent = t;
+    if (t === currentType) b.classList.add("active");
+    b.onclick = () => {
+      currentType = t;
+      document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      render();
+    };
+    filtersBox.appendChild(b);
+  });
+  sortSel.onchange = render;
+
+  // הצגת הרכבים על המסך
+  function render() {
+    let list = cars.filter(c => currentType === "הכל" || c.type === currentType);
+    if (sortSel.value === "low")  list = [...list].sort((a, b) => a.price - b.price);
+    if (sortSel.value === "high") list = [...list].sort((a, b) => b.price - a.price);
+
+    grid.innerHTML = list.map(c => `
+      <div class="card">
+        <div class="pic"><svg style="color:${c.color}"><use href="#car"/></svg></div>
+        <div class="info">
+          <div class="brand">${c.brand}</div>
+          <h3>${c.name}</h3>
+          <div class="specs">
+            <span>📅 ${c.year}</span>
+            <span>🛣️ ${c.km.toLocaleString("he-IL")} ק"מ</span>
+            <span>⚡ ${c.hp} כ"ס</span>
+          </div>
+          <div class="row">
+            <span class="price">${money(c.price)}</span>
+            <button class="btn outline" onclick="openCar(${cars.indexOf(c)})">פרטים</button>
+          </div>
+        </div>
+      </div>`).join("");
+  }
+
+  // חלון הפרטים
+  const modal = document.getElementById("modal");
+  function openCar(i) {
+    const c = cars[i];
+    document.getElementById("m-brand").textContent = c.brand;
+    document.getElementById("m-name").textContent = c.name;
+    document.getElementById("m-list").innerHTML = `
+      <li><span>סוג</span><span>${c.type}</span></li>
+      <li><span>שנת ייצור</span><span>${c.year}</span></li>
+      <li><span>קילומטראז'</span><span>${c.km.toLocaleString("he-IL")} ק"מ</span></li>
+      <li><span>כוח</span><span>${c.hp} כ"ס</span></li>
+      <li><span>מחיר</span><span>${money(c.price)}</span></li>`;
+    document.getElementById("m-btn").onclick = () => {
+      modal.classList.remove("open");
+      document.getElementById("interest").value = c.brand + " " + c.name;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    };
+    modal.classList.add("open");
+  }
+  document.getElementById("close").onclick = () => modal.classList.remove("open");
+  modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+
+  // טופס: באתר לדוגמה רק מציגים הודעת תודה
+  document.getElementById("form").onsubmit = e => {
+    e.preventDefault();
+    document.getElementById("ok").style.display = "block";
+    e.target.reset();
+  };
+
+  render();
+</script>
+</body>
+</html>
